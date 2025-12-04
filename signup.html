@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>新規出店者登録 | Sample App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --bg: radial-gradient(circle at top, #1d4ed8 0, #020617 55%);
+            --card-bg: rgba(15, 23, 42, 0.96);
+            --accent: #3b82f6;
+            --accent-soft: rgba(59, 130, 246, 0.2);
+            --border: rgba(148, 163, 184, 0.6);
+            --text: #f9fafb;
+            --muted: #9ca3af;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                "Noto Sans JP", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .wrap {
+            max-width: 720px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 24px 22px 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.30), transparent 60%),
+                radial-gradient(circle at bottom right, rgba(45, 212, 191, 0.25), transparent 55%);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            border: 2px solid rgba(191, 219, 254, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            background: radial-gradient(circle at top, #60a5fa, #1e3a8a);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35);
+        }
+
+        .back-link {
+            font-size: 12px;
+            color: #bfdbfe;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 22px;
+        }
+
+        .subtitle {
+            margin: 0 0 18px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 16px;
+        }
+
+        @media (max-width: 640px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .req {
+            color: #f97316;
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 9px 11px;
+            font-size: 14px;
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--text);
+            outline: none;
+            transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #6b7280;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-soft);
+            background: rgba(15, 23, 42, 1);
+        }
+
+        .hint {
+            margin-top: 3px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .row-inline {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .checkbox input {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--accent);
+        }
+
+        .actions {
+            grid-column: 1 / -1;
+            margin-top: 4px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            border-radius: 999px;
+            border: none;
+            padding: 10px 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #3b82f6, #22c55e);
+            color: #f9fafb;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.9);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: transform .06s ease, box-shadow .06s ease, filter .08s ease;
+        }
+
+        button[type="submit"]:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 1);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.9);
+        }
+
+        .footer {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .footer a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="card">
+            <div class="card-inner">
+
+                <div class="logo-row">
+                    <div class="logo">S</div>
+                    <!-- ログイン画面へ戻るリンク（ファイル名に合わせて変更） -->
+                    <a href="memo_login.html" class="back-link">ログイン画面へ戻る</a>
+                </div>
+
+                <h1>新規出店者登録</h1>
+                <p class="subtitle">
+                    出店者情報とログインに使用するアカウント情報をご入力ください。
+                    <br>※ <span class="req">*</span> の付いた項目は必須です。
+                </p>
+
+                <!-- 実際のシステムでは action を登録処理用のURLに変更 -->
+                <form id="signup-form" action="#" method="post" autocomplete="on">
+
+                    <!-- 店舗情報 -->
+                    <div class="full">
+                        <label for="shopName">店舗名<span class="req">*</span></label>
+                        <input id="shopName" name="shopName" type="text" required placeholder="例：〇〇商店">
+                        <div class="hint">看板に表記される正式な店舗名をご入力ください。</div>
+                    </div>
+
+                    <div class="full">
+                        <label for="shopNameKana">店舗名（カナ）<span class="req">*</span></label>
+                        <input id="shopNameKana" name="shopNameKana" type="text" required
+                            pattern="[ァ-ヶー\uff65-\uff9f\s]+" placeholder="例：マルマルショウテン">
+                        <div class="hint">全角カタカナで入力してください。</div>
+                    </div>
+
+                    <div>
+                        <label for="category">業種カテゴリ<span class="req">*</span></label>
+                        <select id="category" name="category" required>
+                            <option value="" disabled selected>選択してください</option>
+                            <option value="food">飲食</option>
+                            <option value="retail">物販</option>
+                            <option value="service">サービス</option>
+                            <option value="other">その他</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="openDate">オープン予定日</label>
+                        <input id="openDate" name="openDate" type="date">
+                    </div>
+
+                    <div class="row-inline full">
+                        <div style="flex:0.55">
+                            <label for="postal">郵便番号</label>
+                            <input id="postal" name="postal" type="text" pattern="\d{3}-?\d{4}"
+                                placeholder="例：810-0001">
+                            <div class="hint">ハイフンあり/なしどちらでも可です。</div>
+                        </div>
+                        <div style="flex:1">
+                            <label for="address">住所<span class="req">*</span></label>
+                            <input id="address" name="address" type="text" required placeholder="例：福岡県福岡市〇〇区〇〇 1-2-3">
+                        </div>
+                    </div>
+
+                    <!-- 担当者＆連絡先 -->
+                    <div>
+                        <label for="ownerName">ご担当者名<span class="req">*</span></label>
+                        <input id="ownerName" name="ownerName" type="text" required placeholder="例：山田 太郎">
+                    </div>
+
+                    <div>
+                        <label for="phone">電話番号<span class="req">*</span></label>
+                        <input id="phone" name="phone" type="tel" required pattern="[0-9\-]{10,13}"
+                            placeholder="例：090-1234-5678">
+                        <div class="hint">半角数字・ハイフンで入力してください。</div>
+                    </div>
+
+                    <div class="full">
+                        <label for="email">連絡用メールアドレス<span class="req">*</span></label>
+                        <input id="email" name="email" type="email" required placeholder="you@example.com"
+                            autocomplete="email">
+                        <div class="hint">出店に関する連絡をお送りするメールアドレスです。</div>
+                    </div>
+
+                    <!-- ログイン用アカウント情報 -->
+                    <div>
+                        <label for="loginId">ログインID<span class="req">*</span></label>
+                        <input id="loginId" name="loginId" type="text" required minlength="4" maxlength="32"
+                            placeholder="半角英数字 4〜32文字程度">
+                        <div class="hint">メールアドレスと同一でも構いません。</div>
+                    </div>
+
+                    <div>
+                        <label for="password">パスワード<span class="req">*</span></label>
+                        <input id="password" name="password" type="password" required minlength="8"
+                            placeholder="半角英数字 8文字以上">
+                    </div>
+
+                    <div class="full">
+                        <label for="passwordConfirm">パスワード（確認用）<span class="req">*</span></label>
+                        <input id="passwordConfirm" name="passwordConfirm" type="password" required minlength="8"
+                            placeholder="上と同じパスワードを入力">
+                        <div class="hint">ブラウザ標準では一致チェックは行われないため、サーバ側で必ず検証してください。</div>
+                    </div>
+
+                    <!-- 店舗PR -->
+                    <div class="full">
+                        <label for="pr">店舗PR（任意）</label>
+                        <textarea id="pr" name="pr" placeholder="コンセプトやおすすめメニューなどがあればご記入ください。"></textarea>
+                    </div>
+
+                    <!-- 規約同意 -->
+                    <div class="full">
+                        <label class="checkbox">
+                            <input id="agree" type="checkbox" name="agree" required>
+                            <span>
+                                <a href="#" target="_blank">利用規約</a> および
+                                <a href="#" target="_blank">プライバシーポリシー</a> に同意します<span class="req">*</span>
+                            </span>
+                        </label>
+                        <div class="hint">内容をご確認のうえ、同意いただける場合のみチェックしてください。</div>
+                    </div>
+
+                    <!-- 送信 -->
+                    <div class="actions">
+                        <button type="submit">出店者登録を送信する</button>
+                    </div>
+                </form>
+
+                <div class="footer">
+                    すでにアカウントをお持ちの方は
+                    <a href="memo_login.html">ログイン画面</a> からサインインしてください。
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ★ ここから localStorage スクリプト ★ -->
+    <script>
+        (function () {
+            const STORAGE_KEY = "signupFormData";
+            const form = document.getElementById("signup-form");
+            if (!form) return;
+
+            // 保存済みデータをフォームに反映
+            function loadFormData() {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+
+                try {
+                    const data = JSON.parse(raw);
+                    Object.keys(data).forEach(function (name) {
+                        const field = form.elements.namedItem(name);
+                        if (!field) return;
+
+                        if (field.type === "checkbox") {
+                            field.checked = !!data[name];
+                        } else if (field.type === "radio") {
+                            if (field.value === data[name]) {
+                                field.checked = true;
+                            }
+                        } else {
+                            field.value = data[name];
+                        }
+                    });
+                } catch (e) {
+                    console.warn("localStorageの復元に失敗しました", e);
+                }
+            }
+
+            // フォームの内容をオブジェクトにまとめる
+            function getFormData() {
+                const data = {};
+                Array.from(form.elements).forEach(function (el) {
+                    if (!el.name) return;
+                    if (el.type === "button" || el.type === "submit") return;
+
+                    if (el.type === "checkbox") {
+                        data[el.name] = el.checked;
+                    } else if (el.type === "radio") {
+                        if (el.checked) data[el.name] = el.value;
+                    } else {
+                        data[el.name] = el.value;
+                    }
+                });
+                return data;
+            }
+
+            // 入力があるたびに保存
+            form.addEventListener("input", function () {
+                const data = getFormData();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            });
+
+            // 送信時にlocalStorageをクリア（不要ならこのイベントは削除してOK）
+            form.addEventListener("submit", function () {
+                localStorage.removeItem(STORAGE_KEY);
+            });
+
+            // ページ読み込み時に復元
+            loadFormData();
+        });
+    </script>
+</body>
+
+</html>
